@@ -1,0 +1,28 @@
+Architecture review: Synthetic hybrid business platform
+Result: PASS
+
+Recovery estimates (minutes):
+  RTO: 95 estimated / 120 target
+  RPO: 13 estimated / 15 target
+
+[PASS] ID-01 Require MFA for privileged access.
+[PASS] ID-02 Use centrally governed workforce identity.
+[PASS] ID-03 Exercise emergency access under approved procedures.
+[PASS] NET-01 Separate public, application, data, and management trust zones.
+[PASS] NET-02 Deny undeclared inter-zone traffic by default.
+[PASS] NET-03 Do not permit direct public-zone flows to data, management, or on-premises zones.
+[PASS] NET-04 Use encrypted hybrid links with authenticated endpoints.
+[PASS] RES-01 Distribute critical services across independent failure domains.
+[PASS] RES-02 Implement health checks and documented failover.
+[PASS] BKP-01 Maintain an immutable or logically protected recovery copy.
+[PASS] BKP-02 Maintain a recovery copy outside the primary fault domain.
+[PASS] BKP-03 Validate restores using documented exercises.
+[PASS] DR-01 Declared sequential recovery estimate meets stated RTO target.
+[PASS] DR-02 Declared recovery point interval plus durability lag meets stated RPO target.
+[PASS] DEP-01 Require review of infrastructure changes and deployment artifacts.
+[PASS] DEP-02 Verify rollback or forward-recovery procedures.
+
+Limitations:
+- Self-declared configuration only; no runtime verification or compliance certification.
+- RTO assumes sequential phases; RPO assumes regular successful recovery points and stated durability lag.
+- Validate both estimates through representative disaster recovery exercises and service/business impact analysis.

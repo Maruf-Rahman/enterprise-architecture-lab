@@ -1,0 +1,31 @@
+{
+  "name": "Synthetic hybrid business platform",
+  "identity": {"central_identity": true, "privileged_mfa": true, "break_glass_tested": true},
+  "network": {
+    "default_deny": true,
+    "encrypted_hybrid_link": true,
+    "zones": [
+      {"name": "edge", "trust": "public"},
+      {"name": "services", "trust": "application"},
+      {"name": "database", "trust": "data"},
+      {"name": "control-plane", "trust": "management"},
+      {"name": "office-apps", "trust": "on-prem"}
+    ],
+    "allowed_flows": [
+      {"source": "edge", "destination": "services", "port": 443, "purpose": "Authenticated upstream requests"},
+      {"source": "services", "destination": "database", "port": 5432, "purpose": "Application data access"},
+      {"source": "office-apps", "destination": "services", "port": 443, "purpose": "Business service API"}
+    ]
+  },
+  "resiliency": {"failure_domains": 2, "health_checks": true},
+  "backups": {
+    "immutable_copy": true, "offsite_copy": true, "restore_tested": true,
+    "recovery_point_interval_minutes": 10, "durability_lag_minutes": 3
+  },
+  "recovery": {
+    "target_rto_minutes": 120, "target_rpo_minutes": 15,
+    "detection_minutes": 5, "decision_minutes": 10, "provision_minutes": 20,
+    "restore_minutes": 45, "validation_minutes": 15
+  },
+  "deployment": {"reviewed_changes": true, "rollback_tested": true}
+}

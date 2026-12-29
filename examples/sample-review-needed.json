@@ -1,0 +1,106 @@
+{
+  "architecture": "Synthetic architecture requiring improvement",
+  "result": "FAIL",
+  "recovery_estimates_minutes": {
+    "rto_target": 120,
+    "rto_estimate": 230,
+    "rpo_target": 15,
+    "rpo_estimate": 123,
+    "rto_phases": {
+      "detection_minutes": 5,
+      "decision_minutes": 10,
+      "provision_minutes": 20,
+      "restore_minutes": 180,
+      "validation_minutes": 15
+    },
+    "rpo_recovery_point_interval": 120,
+    "rpo_durability_lag": 3
+  },
+  "findings": [
+    {
+      "status": "FAIL",
+      "control": "ID-01",
+      "description": "Require MFA for privileged access."
+    },
+    {
+      "status": "PASS",
+      "control": "ID-02",
+      "description": "Use centrally governed workforce identity."
+    },
+    {
+      "status": "PASS",
+      "control": "ID-03",
+      "description": "Exercise emergency access under approved procedures."
+    },
+    {
+      "status": "PASS",
+      "control": "NET-01",
+      "description": "Separate public, application, data, and management trust zones."
+    },
+    {
+      "status": "FAIL",
+      "control": "NET-02",
+      "description": "Deny undeclared inter-zone traffic by default."
+    },
+    {
+      "status": "FAIL",
+      "control": "NET-03",
+      "description": "Do not permit direct public-zone flows to data, management, or on-premises zones."
+    },
+    {
+      "status": "PASS",
+      "control": "NET-04",
+      "description": "Use encrypted hybrid links with authenticated endpoints."
+    },
+    {
+      "status": "PASS",
+      "control": "RES-01",
+      "description": "Distribute critical services across independent failure domains."
+    },
+    {
+      "status": "PASS",
+      "control": "RES-02",
+      "description": "Implement health checks and documented failover."
+    },
+    {
+      "status": "PASS",
+      "control": "BKP-01",
+      "description": "Maintain an immutable or logically protected recovery copy."
+    },
+    {
+      "status": "PASS",
+      "control": "BKP-02",
+      "description": "Maintain a recovery copy outside the primary fault domain."
+    },
+    {
+      "status": "FAIL",
+      "control": "BKP-03",
+      "description": "Validate restores using documented exercises."
+    },
+    {
+      "status": "FAIL",
+      "control": "DR-01",
+      "description": "Declared sequential recovery estimate meets stated RTO target."
+    },
+    {
+      "status": "FAIL",
+      "control": "DR-02",
+      "description": "Declared recovery point interval plus durability lag meets stated RPO target."
+    },
+    {
+      "status": "PASS",
+      "control": "DEP-01",
+      "description": "Require review of infrastructure changes and deployment artifacts."
+    },
+    {
+      "status": "PASS",
+      "control": "DEP-02",
+      "description": "Verify rollback or forward-recovery procedures."
+    }
+  ],
+  "limitations": [
+    "Self-declared configuration only; no runtime verification or compliance certification.",
+    "RTO assumes sequential phases; RPO assumes regular successful recovery points and stated durability lag.",
+    "Validate both estimates through representative disaster recovery exercises and service/business impact analysis."
+  ]
+}
